@@ -61,7 +61,7 @@ Built for the Cloud Computing midterm by **Nguyễn Văn Khang – 23IT121**, th
 * Product code validation (`121-001` format, prefixed by the last 3 digits of student ID) and automatic VAT calculation (`last digit + 4` = 5% for `23IT121`).
 * `/status` endpoint reporting authenticated Atlas users and roles; `/healthz` for uptime checks.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ### Built With
 
@@ -70,7 +70,7 @@ Built for the Cloud Computing midterm by **Nguyễn Văn Khang – 23IT121**, th
 * [![MongoDB][MongoDB-shield]][MongoDB-url]
 * [![Handlebars][Handlebars-shield]][Handlebars-url]
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ### Project Structure
 
@@ -83,7 +83,7 @@ views/        Handlebars layout, pages, and partials
 server.js     App entry point
 ```
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Getting Started
 
@@ -122,7 +122,7 @@ server.js     App entry point
 | `STUDENT_ID` | Student ID driving product code prefix and VAT rate |
 | `PORT` | Port to listen on (default `3000`) |
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Usage
 
@@ -137,7 +137,7 @@ server.js     App entry point
 | `GET` | `/status` | – | JSON showing authenticated user and roles per connection |
 | `GET` | `/healthz` | – | Returns `ok` |
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Roadmap
 
@@ -148,7 +148,7 @@ server.js     App entry point
 
 See the [open issues](https://github.com/khgngx/Library-Manager--CC/issues) for a full list of proposed features and known issues.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Contributing
 
@@ -161,13 +161,13 @@ Contributions are welcome!
 5. Open a Pull Request
 
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## License
 
 No explicit license file is currently included in this repository. Contact the author for usage permissions.
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Contact
 
@@ -175,7 +175,7 @@ Nguyen Van Khang - [@khgngx](https://github.com/khgngx)
 
 Project Link: [https://github.com/khgngx/Library-Manager--CC](https://github.com/khgngx/Library-Manager--CC)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Collaborators
 
@@ -183,7 +183,7 @@ Project Link: [https://github.com/khgngx/Library-Manager--CC](https://github.com
   <a href="https://github.com/khgngx"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/khgngx-dark.png"><img src=".github/assets/khgngx-light.png" width="140" alt="Khang (@khgngx)"></picture></a>&nbsp;&nbsp;&nbsp;<a href="https://antigravity.google/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/anti-dark.png"><img src=".github/assets/anti-light.png" width="140" alt="Anti (Antigravity)"></picture></a>&nbsp;&nbsp;&nbsp;<a href="https://claude.ai/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/claude-dark.png"><img src=".github/assets/claude-light.png" width="140" alt="Claude (Claude Code)"></picture></a>
 </p>
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 ## Acknowledgments
 
@@ -191,7 +191,7 @@ Project Link: [https://github.com/khgngx/Library-Manager--CC](https://github.com
 * [Mongoose](https://mongoosejs.com/)
 * [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="right"><a href="#readme-top"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/top-dark.svg"><img src=".github/assets/top-light.svg" width="26" height="26" alt="Back to top"></picture></a></p>
 
 [forks-shield]: https://img.shields.io/github/forks/khgngx/Library-Manager--CC.svg?style=for-the-badge
 [forks-url]: https://github.com/khgngx/Library-Manager--CC/network/members

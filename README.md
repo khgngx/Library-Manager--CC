@@ -1,74 +1,208 @@
-# Library Manager (Cloud Computing Midterm)
+<a id="readme-top"></a>
 
-A small library book manager built for the Cloud Computing midterm by **Nguyễn Văn Khang – 23IT121**.
+[![Contributors][contributors-shield]][contributors-url]
+[![Forks][forks-shield]][forks-url]
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
 
-It is an Express + Handlebars web app backed by MongoDB Atlas, designed around two cloud ideas:
+<br />
+<div align="center">
+  <h3 align="center">Library Manager (Cloud Computing Midterm)</h3>
 
-- **Read/Write split** – two separate Atlas database users. Every query goes through a read-only connection; only inserts and updates use the read-write connection.
-- **Stateless app** – sessions are stored in Atlas (never in process memory), so the app survives restarts and can scale horizontally.
+  <p align="center">
+    An Express 5 + Handlebars web application backed by MongoDB Atlas, demonstrating Read/Write database user separation and stateless session management.
+    <br />
+    <a href="https://github.com/khgngx/Library-Manager--CC"><strong>Explore the docs »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/khgngx/Library-Manager--CC/issues/new?labels=bug">Report Bug</a>
+    &middot;
+    <a href="https://github.com/khgngx/Library-Manager--CC/issues/new?labels=enhancement">Request Feature</a>
+  </p>
+</div>
 
-## Features
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#built-with">Built With</a></li>
+        <li><a href="#project-structure">Project Structure</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
 
-- List books, sorted by product code, and search by exact product code
-- Add a book and edit its title, author and price (Writer account only)
-- Product code validation: codes must look like `121-001`, where the prefix is the last three digits of the student ID
-- VAT is derived from the student ID (`last digit + 4`, so 5% for `23IT121`) and the price after VAT is recomputed on every write
-- Account switcher between **Reader** (view only) and **Writer** (librarian); the restriction is enforced on the server, not just hidden in the UI
-- `/status` reports which Atlas user and roles each connection is authenticated as
-- `/healthz` for uptime checks
+## About The Project
 
-## Tech stack
+Built for the Cloud Computing midterm by **Nguyễn Văn Khang – 23IT121**, this app demonstrates two core cloud architecture patterns:
 
-| Layer | Choice |
-|---|---|
-| Runtime | Node.js 18+ |
-| Web | Express 5, express-handlebars |
-| Database | MongoDB Atlas via Mongoose (two connections) |
-| Sessions | express-session + connect-mongo |
+* **Read/Write Split:** Uses two separate MongoDB Atlas database users — every read query goes through a `read`-only connection, while inserts and updates use a `readWrite` connection.
+* **Stateless Application:** Sessions are persisted in MongoDB Atlas via `connect-mongo` (never in process memory), allowing restarts and horizontal scaling.
 
-## Getting started
+### Features
 
-Prerequisites: Node.js 18 or newer, and a MongoDB Atlas cluster with two database users on the same database – one with the `read` role and one with `readWrite`.
+* List books sorted by product code and search by exact product code.
+* Add/edit books (title, author, price) restricted to the **Writer** account (enforced server-side).
+* Product code validation (`121-001` format, prefixed by the last 3 digits of student ID) and automatic VAT calculation (`last digit + 4` = 5% for `23IT121`).
+* `/status` endpoint reporting authenticated Atlas users and roles; `/healthz` for uptime checks.
 
-```bash
-npm install
-cp .env.example .env
-npm run dev
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Built With
+
+* [![Node.js][Node-shield]][Node-url]
+* [![Express.js][Express-shield]][Express-url]
+* [![MongoDB][MongoDB-shield]][MongoDB-url]
+* [![Handlebars][Handlebars-shield]][Handlebars-url]
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+### Project Structure
+
+```txt
+config/       Atlas connections and per-student rules (code prefix, VAT)
+middleware/   Session store, Writer guard, product code validation
+models/       Book schema bound to each connection
+routes/       Books, account switch, status
+views/        Handlebars layout, pages, and partials
+server.js     App entry point
 ```
 
-Fill in `.env` before starting, then open <http://localhost:3000>. Use `npm start` to run without nodemon.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-### Environment variables
+## Getting Started
+
+### Prerequisites
+
+* Node.js 18+
+* A MongoDB Atlas cluster with two database users on the same database: one with `read` role and one with `readWrite` role.
+
+### Installation
+
+1. Clone the repository
+   ```sh
+   git clone https://github.com/khgngx/Library-Manager--CC.git
+   cd Library-Manager--CC
+   ```
+2. Install dependencies and configure `.env`
+   ```sh
+   npm install
+   cp .env.example .env
+   ```
+3. Start the server
+   ```sh
+   npm run dev   # development with nodemon
+   npm start     # production
+   ```
+   Open `http://localhost:3000`. Set `NODE_ENV=production` behind HTTPS so session cookies are marked `secure`.
+
+#### Environment Variables
 
 | Variable | Description |
 |---|---|
-| `MONGO_READ_URI` | Connection string of the read-only Atlas user |
-| `MONGO_WRITE_URI` | Connection string of the read-write Atlas user (also used by the session store) |
-| `SESSION_SECRET` | Long random string used to sign the session cookie |
-| `STUDENT_NAME` | Name shown in the UI |
-| `STUDENT_ID` | Student ID; drives the product code prefix and the VAT rate |
+| `MONGO_READ_URI` | Connection string for the read-only Atlas user |
+| `MONGO_WRITE_URI` | Connection string for the read-write Atlas user (also used by session store) |
+| `SESSION_SECRET` | Long random string used to sign session cookies |
+| `STUDENT_NAME` | Student name displayed in the UI |
+| `STUDENT_ID` | Student ID driving product code prefix and VAT rate |
 | `PORT` | Port to listen on (default `3000`) |
 
-Set `NODE_ENV=production` when deploying behind HTTPS so the session cookie is marked `secure`.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Routes
+## Usage
+
+### Routes
 
 | Method | Path | Account | Description |
 |---|---|---|---|
-| GET | `/` | Reader | List books; `?code=121-001` narrows to one book |
-| POST | `/` | Writer | Add a book |
-| POST | `/books/:code` | Writer | Update title, author and price |
-| POST | `/account` | – | Switch the active account (`reader` or `writer`) |
-| GET | `/status` | – | JSON with the authenticated user and roles of each connection |
-| GET | `/healthz` | – | Returns `ok` |
+| `GET` | `/` | Reader | List books; `?code=121-001` filters by exact code |
+| `POST` | `/` | Writer | Add a book |
+| `POST` | `/books/:code` | Writer | Update title, author, and price |
+| `POST` | `/account` | – | Switch active account (`reader` or `writer`) |
+| `GET` | `/status` | – | JSON showing authenticated user and roles per connection |
+| `GET` | `/healthz` | – | Returns `ok` |
 
-## Project structure
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-```
-config/       Atlas connections and per-student rules (code prefix, VAT)
-middleware/   Session store, Writer guard, product code validation
-models/       Book schema, bound once to each connection
-routes/       Books, account switch, status
-views/        Handlebars layout, pages and partials
-server.js     App entry point
-```
+## Roadmap
+
+- [x] MongoDB Atlas Read/Write connection split
+- [x] Stateless sessions via `connect-mongo`
+- [x] Server-side Writer role guard & student-ID validation rules
+- [x] `/status` and `/healthz` endpoints
+
+See the [open issues](https://github.com/khgngx/Library-Manager--CC/issues) for a full list of proposed features and known issues.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contributing
+
+Contributions are welcome!
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+### Top contributors:
+
+<a href="https://github.com/khgngx/Library-Manager--CC/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=khgngx/Library-Manager--CC" alt="contrib.rocks image" />
+</a>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## License
+
+No explicit license file is currently included in this repository. Contact the author for usage permissions.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contact
+
+Nguyen Van Khang - [@khgngx](https://github.com/khgngx)
+
+Project Link: [https://github.com/khgngx/Library-Manager--CC](https://github.com/khgngx/Library-Manager--CC)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Acknowledgments
+
+* [Express.js](https://expressjs.com/)
+* [Mongoose](https://mongoosejs.com/)
+* [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+[contributors-shield]: https://img.shields.io/github/contributors/khgngx/Library-Manager--CC.svg?style=for-the-badge
+[contributors-url]: https://github.com/khgngx/Library-Manager--CC/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/khgngx/Library-Manager--CC.svg?style=for-the-badge
+[forks-url]: https://github.com/khgngx/Library-Manager--CC/network/members
+[stars-shield]: https://img.shields.io/github/stars/khgngx/Library-Manager--CC.svg?style=for-the-badge
+[stars-url]: https://github.com/khgngx/Library-Manager--CC/stargazers
+[issues-shield]: https://img.shields.io/github/issues/khgngx/Library-Manager--CC.svg?style=for-the-badge
+[issues-url]: https://github.com/khgngx/Library-Manager--CC/issues
+[Node-shield]: https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white
+[Node-url]: https://nodejs.org/
+[Express-shield]: https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white
+[Express-url]: https://expressjs.com/
+[MongoDB-shield]: https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white
+[MongoDB-url]: https://www.mongodb.com/atlas
+[Handlebars-shield]: https://img.shields.io/badge/Handlebars-F0772B?style=for-the-badge&logo=handlebarsdotjs&logoColor=white
+[Handlebars-url]: https://handlebarsjs.com/

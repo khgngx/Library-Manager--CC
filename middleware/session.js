@@ -1,14 +1,23 @@
 const session = require('express-session');
 const { MongoStore } = require('connect-mongo');
 
+const secret = process.env.SESSION_SECRET;
+if (!secret) {
+  throw new Error('Missing required environment variable: SESSION_SECRET');
+}
+const mongoUrl = process.env.MONGO_WRITE_URI;
+if (!mongoUrl) {
+  throw new Error('Missing required environment variable: MONGO_WRITE_URI');
+}
+
 // Sessions live in Atlas (never MemoryStore) so the app stays stateless.
 // The writer account is used because the store needs insert/update/delete and a TTL index.
 module.exports = session({
-  secret: process.env.SESSION_SECRET,
+  secret,
   resave: false,
   saveUninitialized: false,
   store: MongoStore.create({
-    mongoUrl: process.env.MONGO_WRITE_URI,
+    mongoUrl,
     collectionName: 'sessions',
     ttl: 60 * 60 * 24,
   }),

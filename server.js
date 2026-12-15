@@ -6,18 +6,27 @@ const sessionMw = require('./middleware/session');
 const booksRouter = require('./routes/books');
 const statusRouter = require('./routes/status');
 const accountRouter = require('./routes/account');
-const { readUser, writeUser } = require('./config/db');
+const { readConn, writeConn, readUser, writeUser } = require('./config/db');
 const { STUDENT_ID, STUDENT_NAME, CODE_PREFIX, VAT } = require('./config/student');
 
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1); // required behind Render's proxy for secure cookies
+
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'same-origin');
+  next();
+});
 
 app.engine('hbs', engine({ extname: '.hbs', defaultLayout: 'main' }));
 app.set('view engine', 'hbs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Before the session middleware so uptime pings don't create session documents.
+// Before the session middleware so uptime pings and browser favicon requests don't create sessions.
 app.get('/healthz', (req, res) => res.send('ok'));
+app.get('/favicon.ico', (req, res) => res.status(204).end());
 
 app.use(express.urlencoded({ extended: false }));
 app.use(sessionMw);
@@ -39,6 +48,10 @@ app.use('/status', statusRouter);
 app.use('/account', accountRouter);
 app.use('/', booksRouter);
 
+app.use((req, res) => {
+  res.status(404).render('error', { message: 'Không tìm thấy trang yêu cầu.' });
+});
+
 app.use((err, req, res, next) => {
   console.error(err);
   if (res.headersSent) return next(err);
@@ -46,4 +59,15 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on ${PORT}`));
+const server = app.listen(PORT, () => console.log(`Server running on ${PORT}`));
+
+let shuttingDown = false;
+const shutdown = () => {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  server.close(() => {
+    Promise.allSettled([readConn.close(), writeConn.close()]).then(() => process.exit(0));
+  });
+};
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

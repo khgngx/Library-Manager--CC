@@ -8,17 +8,29 @@ const { readUser, writeUser } = require('../config/db');
 
 const router = express.Router();
 
-const priceWithVat = (price) => Math.round(price * (1 + VAT / 100) * 100) / 100;
+const MAX_TEXT_LENGTH = 200;
+const priceWithVat = (price) => Math.round(price * (100 + VAT)) / 100;
 
 function parseBookFields(body) {
-  const price = Number(body.price);
-  if (body.price === undefined || body.price === '' || !Number.isFinite(price) || price < 0) {
+  const input = body && typeof body === 'object' ? body : {};
+  const rawPrice = typeof input.price === 'string' ? input.price.trim() : input.price;
+  if (
+    rawPrice === undefined
+    || rawPrice === null
+    || rawPrice === ''
+    || typeof rawPrice === 'object'
+    || typeof rawPrice === 'boolean'
+  ) {
     return { error: 'Giá phải là số không âm.' };
   }
-  const title = String(body.title || '').trim();
-  if (!title) return { error: 'Tên sách là bắt buộc.' };
-  const author = String(body.author || '').trim();
-  if (!author) return { error: 'Tác giả là bắt buộc.' };
+  const price = Number(rawPrice);
+  if (!Number.isFinite(price) || price < 0) {
+    return { error: 'Giá phải là số không âm.' };
+  }
+  const title = typeof input.title === 'string' ? input.title.trim() : '';
+  if (!title || title.length > MAX_TEXT_LENGTH) return { error: 'Tên sách là bắt buộc.' };
+  const author = typeof input.author === 'string' ? input.author.trim() : '';
+  if (!author || author.length > MAX_TEXT_LENGTH) return { error: 'Tác giả là bắt buộc.' };
   return { title, author, price };
 }
 
@@ -67,10 +79,13 @@ router.post('/', requireWriter, validateCode, async (req, res) => {
 
 // WRITE -> writer account: edit title, author and/or price; price after VAT is recomputed before saving
 router.post('/books/:code', requireWriter, async (req, res) => {
+  const parsedCode = parseCode(req.params.code);
+  if (parsedCode.error) return res.status(400).render('error', { message: parsedCode.error });
+
   const fields = parseBookFields(req.body);
   if (fields.error) return res.status(400).render('error', { message: fields.error });
 
-  const { code } = req.params;
+  const { code } = parsedCode;
   const { title, author, price } = fields;
   const priceAfterVat = priceWithVat(price);
   const result = await BookWrite.updateOne(
